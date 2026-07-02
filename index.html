@@ -4,8 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AquaSense AI | Smart Precision Irrigation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://fonts.googleapis.com https://cdn.tailwindcss.com; font-src https://cdnjs.cloudflare.com https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self' https://formspree.io; frame-ancestors 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <script src="https://cdn.tailwindcss.com/3.4.17" integrity="sha384-igm5BeiBt36UU4gqwWS7imYmelpTsZlQ45FZf+XBn9MuJbn4nQr7yx1yFydocC/K" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
@@ -170,8 +173,8 @@
                     </div>
 
                     <div class="mt-12 flex gap-4">
-                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition"><i class="fa-brands fa-linkedin-in"></i></a>
                     </div>
                 </div>
 
@@ -226,8 +229,7 @@
       const data = new FormData(event.target);
       const submitBtn = document.getElementById("submitBtn");
       
-      // Change button text to show it's working
-      submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Sending...';
+      submitBtn.textContent = 'Sending...';
       submitBtn.disabled = true;
 
       const response = await fetch(event.target.action, {
@@ -237,10 +239,9 @@
       });
 
       if (response.ok) {
-        // This line redirects the user to your success page
         window.location.href = "success.html"; 
       } else {
-        submitBtn.innerHTML = 'Send Message';
+        submitBtn.textContent = 'Send Message';
         submitBtn.disabled = false;
         alert("Oops! There was a problem. Please check your internet and try again.");
       }
@@ -248,9 +249,6 @@
     
     form.addEventListener("submit", handleSubmit);
 </script>
-                    <div id="formSuccess" class="hidden mt-4 p-4 bg-green-100 text-green-700 rounded-xl font-medium text-center">
-                        Salamat! Your inquiry has been sent. We'll contact you shortly.
-                    </div>
                 </div>
             </div>
         </div>
@@ -267,13 +265,6 @@
         </div>
     </footer>
 
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            this.classList.add('hidden');
-            document.getElementById('formSuccess').classList.remove('hidden');
-        });
-    </script>
 
 </body>
 </html>
