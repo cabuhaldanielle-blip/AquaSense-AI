@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System User Manual | KAPAMALQ IT Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .sidebar { position: sticky; top: 4rem; max-height: calc(100vh - 4rem); overflow-y: auto; }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .sidebar a.active { color: #2563eb; background: #eff6ff; border-left-color: #2563eb; }
+        .sidebar a { border-left: 3px solid transparent; }
+        .content-section { scroll-margin-top: 5rem; }
+        .code-block { background: #1e293b; color: #e2e8f0; border-radius: 0.5rem; padding: 1rem; font-family: monospace; font-size: 0.875rem; overflow-x: auto; }
+        .figure-img { max-width: 100%; border: 1px solid #e2e8f0; border-radius: 0.75rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        @media (max-width: 1023px) { .sidebar { display: none; } .mobile-menu { display: block; } }
+        @media (min-width: 1024px) { .mobile-menu { display: none; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-gray-900">KAPAMALQ</span>
+                        <span class="text-sm text-gray-500 block leading-none">IT Documentation</span>
+                    </div>
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="manual.html" class="text-sm font-semibold text-blue-600">System Manual</a>
+                    <a href="policies.html" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition">IT Policies</a>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-600 hover:text-blue-600">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile sidebar overlay -->
+    <div id="mobileSidebar" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/50" id="mobileOverlay"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-80 bg-white overflow-y-auto p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-gray-900">Contents</h3>
+                <button id="closeMobileMenu" class="text-gray-500 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div id="mobileToc"></div>
+        </div>
+    </div>
+
+    <div class="max-w-screen-2xl mx-auto flex">
+
+        <!-- Sidebar -->
+        <aside class="sidebar w-72 flex-shrink-0 border-r border-gray-200 bg-white p-4">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Table of Contents</h3>
+            <nav id="tocNav" class="space-y-0.5 text-sm">
+                <a href="#introduction" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">Introduction</a>
+                <a href="#system-requirements" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">System Requirements</a>
+                <a href="#installation" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">Installation Instructions</a>
+                <a href="#post-install" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Post-Installation</a>
+                <a href="#additional-config" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Additional Config</a>
+                <a href="#wamp-boot" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Start WAMP on Boot</a>
+                <a href="#ui-overview" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">UI Overview</a>
+                <a href="#credit-loaning" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Credit / Loaning</a>
+                <a href="#accounting" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Accounting System</a>
+                <a href="#payroll" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Payroll System</a>
+                <a href="#scanned-files" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Scanned Files</a>
+                <a href="#using-system" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">Using the System</a>
+                <a href="#login" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Logging In</a>
+                <a href="#members-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Member Operations</a>
+                <a href="#transaction-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Transaction Operations</a>
+                <a href="#accounting-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Accounting Operations</a>
+                <a href="#reporting-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Reporting</a>
+                <a href="#payroll-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Payroll Operations</a>
+                <a href="#other-ops" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition pl-6">Other Features</a>
+                <a href="#faq" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">FAQ</a>
+                <a href="#troubleshooting" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-blue-600 transition">Troubleshooting</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 px-6 lg:px-12 py-10">
+            <div class="max-w-4xl">
+
+                <div class="mb-10">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">KAPAMALQ System User Manual</h1>
+                    <p class="text-gray-500">Kapisanan sa Pag-Iimpok at Paghihiram ng mga Kawani ng Pamahalaang Lungsod Quezon</p>
+                </div>
+
+                <!-- Introduction -->
+                <section id="introduction" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                        Introduction
+                    </h2>
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <p class="text-gray-700 leading-relaxed">The Kapisanan sa Pag-Iimpok at Paghihiram ng mga Kawani ng Pamahalaang Lungsod Quezon (KAPAMALQ) System is designed to manage core functions such as facilitating member loan withdrawals, tracking savings details, updating transaction records, and maintaining an overview of the loan portfolio, among other essential operations.</p>
+                    </div>
+                </section>
+
+                <!-- System Requirements -->
+                <section id="system-requirements" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                        System Requirements
+                    </h2>
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-desktop text-blue-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Operating System</h4>
+                                    <p class="text-sm text-gray-600">Windows 10 (64-bit) version 1909 or later, or Windows 11</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-microchip text-blue-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">CPU</h4>
+                                    <p class="text-sm text-gray-600">Intel Core i5 (8th gen or newer) or AMD Ryzen 5 equivalent</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-hard-drive text-blue-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Storage</h4>
+                                    <p class="text-sm text-gray-600">256GB total capacity (or higher) with 50GB free space recommended</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg">
+                                <i class="fa-solid fa-memory text-blue-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">RAM</h4>
+                                    <p class="text-sm text-gray-600">8GB minimum, 16GB recommended for optimal performance</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-lg sm:col-span-2">
+                                <i class="fa-solid fa-network-wired text-blue-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Network</h4>
+                                    <p class="text-sm text-gray-600">Local Area Network (LAN) with minimum 100 Mbps speed (1 Gbps recommended)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Installation Instructions -->
+                <section id="installation" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                        Installation Instructions
+                    </h2>
+
+                    <!-- Prerequisites -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Prerequisites &mdash; Network Configuration</h3>
+                        <p class="text-gray-700 mb-4">Ensure the following network settings are configured on your system:</p>
+                        <div class="bg-gray-50 rounded-lg p-4 font-mono text-sm space-y-1">
+                            <p><span class="text-gray-500">IPv4 Address:</span> <span class="text-blue-700 font-semibold">192.168.1.111</span></p>
+                            <p><span class="text-gray-500">Subnet Mask:</span> <span class="text-blue-700 font-semibold">255.255.255.0</span></p>
+                            <p><span class="text-gray-500">Default Gateway:</span> <span class="text-blue-700 font-semibold">192.168.1.1</span></p>
+                            <p><span class="text-gray-500">Preferred DNS:</span> <span class="text-blue-700 font-semibold">192.168.1.1</span></p>
+                        </div>
+                        <div class="mt-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">Steps to Configure Network Settings:</h4>
+                            <ol class="list-decimal list-inside text-gray-700 space-y-1 text-sm">
+                                <li>Open the Control Panel.</li>
+                                <li>Navigate to <strong>Network and Sharing Center &gt; Change adapter settings</strong>.</li>
+                                <li>Right-click your active network connection and select <strong>Properties</strong>.</li>
+                                <li>Select <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> and click <strong>Properties</strong>.</li>
+                                <li>Manually input the settings above.</li>
+                                <li>Click <strong>OK</strong> to save and exit.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- WampServer -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4"><i class="fa-solid fa-server text-green-600 mr-2"></i>Installing WampServer</h3>
+                        <ol class="space-y-4 text-gray-700">
+                            <li>
+                                <strong>1. Download WampServer:</strong>
+                                <p class="text-sm mt-1">Visit the official WampServer website and download the latest version compatible with your operating system.</p>
+                            </li>
+                            <li>
+                                <strong>2. Run the Installer:</strong>
+                                <p class="text-sm mt-1">Double-click the downloaded executable file. Follow the on-screen instructions. Use the default installation directory (usually <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">C:\wamp64</code>).</p>
+                            </li>
+                            <li>
+                                <strong>3. Configure Apache Server:</strong>
+                                <p class="text-sm mt-1">If required, allow Apache Server through the Windows Firewall:</p>
+                                <ol class="list-[lower-roman] list-inside text-sm mt-1 ml-4 space-y-1">
+                                    <li>Open <strong>Windows Security &gt; Firewall &amp; network protection</strong></li>
+                                    <li>Click <strong>Allow an app through the firewall</strong></li>
+                                    <li>Locate "Apache HTTP Server" and ensure both "Private" and "Public" are checked</li>
+                                </ol>
+                            </li>
+                            <li>
+                                <strong>4. Set Up Apache Port:</strong>
+                                <p class="text-sm mt-1">Open <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">C:\wamp64\bin\apache\apache2.4.9\conf\httpd.conf</code> and replace:</p>
+                                <div class="code-block mt-2 mb-2">
+<pre>Listen 80</pre>
+                                </div>
+                                <p class="text-sm">With:</p>
+                                <div class="code-block mt-2">
+<pre>Listen 0.0.0.0:1962
+Listen [::0]:1962</pre>
+                                </div>
+                                <p class="text-sm mt-2">Also update port in <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">C:\wamp64\wampmanager.tpl</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">C:\wamp64\wampmanager.ini</code> &mdash; replace all occurrences of <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">http://localhost/</code> with <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">http://localhost:1962/</code></p>
+                            </li>
+                            <li>
+                                <strong>5. Make WAMP Accessible to Network:</strong>
+                                <p class="text-sm mt-1">In <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">httpd.conf</code>, locate the <code>&lt;Directory /&gt;</code> section and ensure:</p>
+                                <div class="code-block mt-2">
+<pre>&lt;Directory /&gt;
+    AllowOverride all
+    Require all granted
+&lt;/Directory&gt;</pre>
+                                </div>
+                            </li>
+                            <li>
+                                <strong>6. Complete Installation:</strong>
+                                <p class="text-sm mt-1">Finish the setup and launch WampServer. The WampServer icon in the system tray should turn <span class="text-green-600 font-semibold">green</span>, indicating all services are running.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- MySQL -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4"><i class="fa-solid fa-database text-orange-600 mr-2"></i>Installing MySQL</h3>
+                        <ol class="space-y-4 text-gray-700">
+                            <li>
+                                <strong>1. Download MySQL Installer:</strong>
+                                <p class="text-sm mt-1">Visit the official MySQL website and download the "MySQL Installer for Windows."</p>
+                            </li>
+                            <li>
+                                <strong>2. Run the Installer:</strong>
+                                <p class="text-sm mt-1">Select the "Custom" installation type. Include "MySQL Server" and "MySQL Workbench" in your selection.</p>
+                            </li>
+                            <li>
+                                <strong>3. Configure MySQL Server:</strong>
+                                <ul class="text-sm mt-1 ml-4 list-disc space-y-1">
+                                    <li>Use Standalone MySQL Server as the configuration type</li>
+                                    <li>Choose the default port (3306)</li>
+                                    <li>Set a strong root password and optionally create additional user accounts</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>4. Start MySQL Server:</strong>
+                                <p class="text-sm mt-1">Complete the installation and start the MySQL Server. Test the connection using MySQL Workbench or the command line.</p>
+                            </li>
+                            <li>
+                                <strong>5. Make MySQL Accessible to Network:</strong>
+                                <p class="text-sm mt-1">Open <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm">C:\wamp64\alias\phpmyadmin.conf</code> and update:</p>
+                                <div class="code-block mt-2">
+<pre>AllowOverride all
+Require local
+Order Deny,Allow
+Deny from all
+Allow from localhost ::1 127.0.0.1
+Allow from 112.200.0.0/16</pre>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Visual C++ -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4"><i class="fa-brands fa-microsoft text-blue-600 mr-2"></i>Installing Visual C++ Redistributable</h3>
+                        <ol class="space-y-2 text-gray-700 text-sm">
+                            <li><strong>1.</strong> Visit the Microsoft Download Center and download the latest version of <code class="bg-gray-100 px-1.5 py-0.5 rounded">vcredist_x64.exe</code>.</li>
+                            <li><strong>2.</strong> Double-click the downloaded file, accept the license agreement, and click Install.</li>
+                            <li><strong>3.</strong> Wait for the installation to complete.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Post-Installation -->
+                <section id="post-install" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Post-Installation Verification</h3>
+                        <div class="space-y-4 text-gray-700 text-sm">
+                            <div>
+                                <h4 class="font-semibold">Verify WampServer:</h4>
+                                <ul class="ml-4 list-disc mt-1 space-y-1">
+                                    <li>Check the WampServer icon in the system tray &mdash; it should be <span class="text-green-600 font-semibold">green</span>.</li>
+                                    <li>Open a web browser and navigate to <code class="bg-gray-100 px-1.5 py-0.5 rounded">http://localhost/</code></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">Verify phpMyAdmin:</h4>
+                                <ul class="ml-4 list-disc mt-1 space-y-1">
+                                    <li>Navigate to <code class="bg-gray-100 px-1.5 py-0.5 rounded">http://localhost/phpmyadmin/</code></li>
+                                    <li>Log in using the MySQL root credentials set during installation</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Setting Root Password for MySQL</h3>
+                        <ol class="space-y-3 text-gray-700 text-sm">
+                            <li>
+                                <strong>1. Open MySQL Console:</strong>
+                                <p class="mt-1">Click the WampServer icon &gt; MySQL &gt; MySQL Console. Press &lt;Enter&gt; when prompted for a password.</p>
+                            </li>
+                            <li>
+                                <strong>2. Set Root Password:</strong>
+                                <div class="code-block mt-2">
+<pre>SET PASSWORD FOR root@localhost = PASSWORD('EnterYourPasswordHere');</pre>
+                                </div>
+                            </li>
+                            <li>
+                                <strong>3. Update phpMyAdmin Configuration:</strong>
+                                <p class="mt-1">Open <code class="bg-gray-100 px-1.5 py-0.5 rounded">C:\wamp64\apps\phpmyadmin\config.inc.php</code> and update:</p>
+                                <div class="code-block mt-2">
+<pre>$cfg['Servers'][$i]['password'] = 'your_password';
+$cfg['Servers'][$i]['AllowNoPassword'] = false;</pre>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- Additional Configurations -->
+                <section id="additional-config" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Additional Configurations</h3>
+                        <div class="space-y-5 text-gray-700 text-sm">
+                            <div>
+                                <h4 class="font-semibold">1. Edit my.ini</h4>
+                                <p class="mt-1">Open <code class="bg-gray-100 px-1.5 py-0.5 rounded">C:\wamp64\bin\mysql\mysql5.x.x\my.ini</code> and update:</p>
+                                <div class="code-block mt-2">
+<pre>password = your_password
+lc-messages = en_PH</pre>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">2. Enable Number Formatter (PHP intl)</h4>
+                                <p class="mt-1">Copy files starting with <code class="bg-gray-100 px-1.5 py-0.5 rounded">icu*</code> from the PHP directory to the Apache bin directory. Open <code class="bg-gray-100 px-1.5 py-0.5 rounded">php.ini</code> and enable:</p>
+                                <div class="code-block mt-2">
+<pre>extension=php_intl.dll</pre>
+                                </div>
+                                <p class="mt-1">Restart WampServer.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">3. Change Default Timezone</h4>
+                                <p class="mt-1">Open <code class="bg-gray-100 px-1.5 py-0.5 rounded">php.ini</code>, search for <code class="bg-gray-100 px-1.5 py-0.5 rounded">date.timezone</code>, and set:</p>
+                                <div class="code-block mt-2">
+<pre>date.timezone = Asia/Singapore</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Start WAMP on Boot -->
+                <section id="wamp-boot" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Start WAMP on Boot Up</h3>
+                        <div class="space-y-4 text-gray-700 text-sm">
+                            <h4 class="font-semibold text-base">Method 1: Task Scheduler</h4>
+                            <ol class="list-decimal list-inside space-y-2 ml-2">
+                                <li>Press <kbd class="bg-gray-100 px-1.5 py-0.5 rounded border text-xs">Win + S</kbd> and search for <strong>Task Scheduler</strong>.</li>
+                                <li>Click <strong>Create Task</strong> in the right-hand panel.</li>
+                                <li>Name the task <strong>WampServer</strong>. Check <strong>Run with highest privileges</strong>.</li>
+                                <li>Go to <strong>Triggers</strong> tab &gt; <strong>New</strong> &gt; Set to <strong>At log on</strong>.</li>
+                                <li>Go to <strong>Actions</strong> tab &gt; <strong>New</strong> &gt; <strong>Start a program</strong>:
+                                    <br>Program: <code class="bg-gray-100 px-1.5 py-0.5 rounded">C:\wamp64\wampmanager.exe</code>
+                                    <br>Start in: <code class="bg-gray-100 px-1.5 py-0.5 rounded">C:\wamp64</code>
+                                </li>
+                                <li>In <strong>Conditions</strong> tab, uncheck power-related options.</li>
+                                <li>Click <strong>OK</strong> and restart to test.</li>
+                            </ol>
+
+                            <h4 class="font-semibold text-base mt-6">Method 2: Using Services</h4>
+                            <ol class="list-decimal list-inside space-y-2 ml-2">
+                                <li>Press <kbd class="bg-gray-100 px-1.5 py-0.5 rounded border text-xs">Win + R</kbd>, type <code class="bg-gray-100 px-1.5 py-0.5 rounded">services.msc</code></li>
+                                <li>Locate <code class="bg-gray-100 px-1.5 py-0.5 rounded">wampapache64</code> and <code class="bg-gray-100 px-1.5 py-0.5 rounded">wampmysqld64</code></li>
+                                <li>Right-click each &gt; Properties &gt; Set <strong>Startup type</strong> to <strong>Automatic</strong></li>
+                                <li>Click <strong>Apply</strong> and <strong>OK</strong>. Restart to verify.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- UI Overview -->
+                <section id="ui-overview" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">4</span>
+                        User Interface Overview
+                    </h2>
+                </section>
+
+                <!-- Credit/Loaning System -->
+                <section id="credit-loaning" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">I. Credit / Loaning System</h3>
+                        <p class="text-gray-600 text-sm mb-6">Divided into two primary sections: Members and Transactions.</p>
+
+                        <div class="mb-8">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-users text-blue-600"></i> Members
+                            </h4>
+                            <p class="text-sm text-gray-600 mb-3">Focused on managing member information and related administrative tasks.</p>
+                            <div class="grid sm:grid-cols-2 gap-2">
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">1.</span>
+                                    <div><strong>Add New Member</strong> &mdash; Add a new member to the system</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">2.</span>
+                                    <div><strong>Update Member</strong> &mdash; Modify an existing member's details</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">3.</span>
+                                    <div><strong>Edit Account Number</strong> &mdash; Change a member's account number</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">4.</span>
+                                    <div><strong>Edit Member Name</strong> &mdash; Update member names</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">5.</span>
+                                    <div><strong>Edit Office Name</strong> &mdash; Update the office name linked to an account</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">6.</span>
+                                    <div><strong>View Member Details</strong> &mdash; Display comprehensive member details</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">7.</span>
+                                    <div><strong>Add/Update Co-Maker</strong> &mdash; Manage co-makers for an account</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">8.</span>
+                                    <div><strong>Account Master List</strong> &mdash; View all accounts in the system</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">9.</span>
+                                    <div><strong>Set to Inactive</strong> &mdash; Deactivate an account while retaining records</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">10.</span>
+                                    <div><strong>Fixed CC Office</strong> &mdash; Set fixed Capital Contribution per office</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">11.</span>
+                                    <div><strong>Exceed CC Buffer</strong> &mdash; Monitor when CC buffer is exceeded</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">12.</span>
+                                    <div><strong>Passbook Printing</strong> &mdash; Print member passbooks</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-blue-600 font-bold min-w-[1.5rem]">13.</span>
+                                    <div><strong>Ex-Member Account</strong> &mdash; Manage former member accounts</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-exchange-alt text-green-600"></i> Transactions
+                            </h4>
+                            <p class="text-sm text-gray-600 mb-3">Dedicated to managing financial transactions and approvals.</p>
+                            <div class="grid sm:grid-cols-2 gap-2">
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">1.</span>
+                                    <div><strong>Loan</strong> &mdash; Process and evaluate loan applications including SBL compliance</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">2.</span>
+                                    <div><strong>Withdraw</strong> &mdash; Facilitate fund withdrawal transactions</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">3.</span>
+                                    <div><strong>Verification</strong> &mdash; Ensure transaction accuracy and completeness</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">4.</span>
+                                    <div><strong>Voucher</strong> &mdash; Manage transaction vouchers</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">5.</span>
+                                    <div><strong>Withdrawal List</strong> &mdash; Detailed list of withdrawal transactions</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">6.</span>
+                                    <div><strong>Edit Transactions</strong> &mdash; Modify transaction details</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">7.</span>
+                                    <div><strong>Post Audit</strong> &mdash; Review audit-related items</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">8.</span>
+                                    <div><strong>Approval</strong> &mdash; Handle pending loan/transaction approvals</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">9.</span>
+                                    <div><strong>Monitor Status</strong> &mdash; Track progress and status of transactions</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">10.</span>
+                                    <div><strong>Check List</strong> &mdash; Verify transaction accuracy and compliance</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">11.</span>
+                                    <div><strong>Regular Inquiry</strong> &mdash; Loans P5,000&ndash;P250,000 with IOL computation</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">12.</span>
+                                    <div><strong>Emergency Inquiry</strong> &mdash; Loans P5,000&ndash;P15,000 with IOL computation</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">13.</span>
+                                    <div><strong>Print EIR</strong> &mdash; Effective Interest Rate report</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">14.</span>
+                                    <div><strong>Declaration Form</strong> &mdash; Membership Declaration Form (MDF)</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">15.</span>
+                                    <div><strong>Consent Slip</strong> &mdash; Insurance payment deduction agreement</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">16.</span>
+                                    <div><strong>Emergency Consent Slip</strong> &mdash; Emergency loan consent</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">17.</span>
+                                    <div><strong>Slip Print/Edit/Delete</strong> &mdash; Manage transaction slips</div>
+                                </div>
+                                <div class="flex items-start gap-2 p-3 bg-gray-50 rounded-lg text-sm">
+                                    <span class="text-green-600 font-bold min-w-[1.5rem]">18.</span>
+                                    <div><strong>EL Slip Print/Edit/Delete</strong> &mdash; Emergency loan slips</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loan Summary -->
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-bar text-purple-600"></i> Loan Summary
+                            </h4>
+                            <p class="text-sm text-gray-600 mb-4">Provides a consolidated view of loan activities for the year, categorized into Regular Loans and Emergency Loans.</p>
+                            <div class="space-y-2">
+                                <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>View Loan:</strong> Displays individual loan details including borrower info, loan type, repayment terms, maturity date, amortization, DV, PN, capacity excess, loan amount and net amount.</div>
+                                <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>View Loan Summary:</strong> Presents an aggregated summary broken down by month and loan type.</div>
+                            </div>
+                            <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                                <h5 class="font-semibold text-sm text-blue-900 mb-2">Loan Summary Table Components:</h5>
+                                <ul class="text-sm text-blue-800 space-y-1 list-disc list-inside">
+                                    <li><strong>Month (Accountability):</strong> The specific month for loan transactions</li>
+                                    <li><strong>Regular Loans:</strong> Amount disbursed and net amount provided</li>
+                                    <li><strong>Emergency Loans:</strong> Amount disbursed and net amount collected</li>
+                                    <li><strong>Total Month:</strong> Combined totals from both loan types</li>
+                                    <li><strong>Annual Summary:</strong> Cumulative totals for the year with grand total</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accounting System -->
+                <section id="accounting" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">II. Accounting System</h3>
+                        <p class="text-gray-600 text-sm mb-6">Designed for efficient financial management, divided into Transactions and Reporting.</p>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-blue-600"></i> Transactions
+                        </h4>
+                        <div class="grid sm:grid-cols-2 gap-2 mb-8">
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>1. Post Remittance</strong> &mdash; Post remittances including OR, acknowledgement receipt</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>2. Death Benefit Deduction</strong> &mdash; Handle DB deductions</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>3. Dividend (Cash/Check)</strong> &mdash; Manage and calculate dividends</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>4. Check Remittance</strong> &mdash; Verify remittance details per office</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>5. Death Benefit List</strong> &mdash; Manage beneficiary details and amounts</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>6. Print Dividend Check</strong> &mdash; Print dividend checks for distribution</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>7. Cash Receipt</strong> &mdash; Record cash receipts</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>8. Edit/Delete Receipt</strong> &mdash; Modify or delete receipts</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>9. Cash Disbursement</strong> &mdash; Handle disbursement transactions</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>10. Edit/Delete Disbursement</strong> &mdash; Edit or delete disbursements</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>11. Adjustments</strong> &mdash; Process monthly financial adjustments</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>12. Edit Request</strong> &mdash; Manage pending edit requests</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>13. SOA Summary</strong> &mdash; Statement of Accounts summary</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>14. CC-SOA per Office</strong> &mdash; Capital Contribution SOA reports</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>15. RL-SOA per Office</strong> &mdash; Regular Loan SOA per office</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>16. EL-SOA per Office</strong> &mdash; Emergency Loan SOA per office</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>17. Create Voucher</strong> &mdash; Create financial/disbursement vouchers</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>18. Voucher List</strong> &mdash; View all created vouchers</div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-green-600"></i> Reporting
+                        </h4>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>1. Remittance Reports</strong> &mdash; Detailed remittance reports</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>2. Past Due Reports</strong> &mdash; Overdue accounts/transactions</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>3. Trial Balance</strong> &mdash; Account reconciliation</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>4. Financial Statements</strong> &mdash; Comprehensive financial statements</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>5. SOA of TB Accounts</strong> &mdash; Statement of Accounts for TB</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>6. Add Account Title</strong> &mdash; Add new account titles</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payroll System -->
+                <section id="payroll" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">III. Payroll System</h3>
+                        <div class="space-y-2">
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm"><strong>Payroll</strong> &mdash; Process employee payrolls, including salary calculations and distribution</div>
+                            <div class="p-3 bg-gray-50 rounded-lg text-sm">
+                                <strong>Statement of Deductions</strong> &mdash; Detailed statements of all employee deductions:
+                                <ul class="mt-2 ml-4 list-disc space-y-1 text-gray-600">
+                                    <li>SSS Loan &amp; SSS Contributions</li>
+                                    <li>Pag-ibig Loan &amp; Pag-ibig Contribution</li>
+                                    <li>Philhealth Contribution</li>
+                                    <li>Due from Employees &amp; Officers</li>
+                                    <li>KAPAMALQ deposit and loans (Regular/Emergency)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scanned Files -->
+                <section id="scanned-files" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">IV. Scanned Files (Document Archival)</h3>
+                        <p class="text-sm text-gray-700">Centralized location for managing scanned documents. Stores, retrieves, and organizes scanned files for quick access including: board resolutions, 201 files, individual vouchers, member's KYC, minutes of meetings, office vouchers and other transactions.</p>
+                    </div>
+                </section>
+
+                <!-- Using the System -->
+                <section id="using-system" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">5</span>
+                        Using the KAPAMALQ System
+                    </h2>
+                </section>
+
+                <!-- Login -->
+                <section id="login" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">I. Logging In to the System</h3>
+                        <div class="flex flex-col md:flex-row gap-6 items-start">
+                            <div class="flex-1">
+                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+                                    <i class="fa-solid fa-circle-info mr-1"></i>
+                                    Enter the appropriate <strong>username</strong> and <strong>password</strong>, then click the <strong>'SUBMIT'</strong> button.
+                                </div>
+                            </div>
+                            <div class="md:w-1/2">
+                                <img src="images/manual_p13_img1.jpeg" alt="Login Page" class="figure-img">
+                                <p class="text-xs text-gray-500 mt-2 text-center">Figure 1.0 &mdash; Log-in Page</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Member Operations -->
+                <section id="members-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Member Operations</h3>
+
+                        <!-- Add Member -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">II. Adding Members to the System</h4>
+                            <ol class="text-sm text-gray-700 space-y-2 mb-4">
+                                <li><strong>1.</strong> Click the <strong>'ADD MEMBER'</strong> button in the Members section.</li>
+                                <li><strong>2.</strong> Input the necessary details for the member's information.</li>
+                                <li><strong>3.</strong> Click <strong>'SAVE AND ADD MEMBER'</strong> to save.</li>
+                            </ol>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <img src="images/manual_p13_img2.jpeg" alt="Add Member" class="figure-img">
+                                    <p class="text-xs text-gray-500 mt-1 text-center">Members Section</p>
+                                </div>
+                                <div>
+                                    <img src="images/manual_p14_img3.jpeg" alt="Add Member Form" class="figure-img">
+                                    <p class="text-xs text-gray-500 mt-1 text-center">Add Member Form</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Update Member -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">III. Updating Member's Profile</h4>
+                            <ol class="text-sm text-gray-700 space-y-2 mb-4">
+                                <li><strong>1.</strong> Click the <strong>'UPDATE MEMBER'</strong> button.</li>
+                                <li><strong>2.</strong> Select the member name from the dropdown menu.</li>
+                                <li><strong>3.</strong> Click <strong>'SEARCH'</strong> to proceed.</li>
+                                <li><strong>4.</strong> Update the profile and click <strong>'SAVE AND ADD MEMBER'</strong>.</li>
+                            </ol>
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 text-sm text-yellow-800">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                                <strong>Note:</strong> Only authorized staff can modify/update the members' information.
+                            </div>
+                        </div>
+
+                        <!-- Edit Account/Name/Office -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">IV. Edit Account Number / Member Name / Office Name</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>1.</strong> Click either <strong>'EDIT ACCOUNT NUMBER'</strong>, <strong>'EDIT MEMBER NAME'</strong>, or <strong>'EDIT OFFICE NAME'</strong>.</li>
+                                <li><strong>2.</strong> Select the member name from the dropdown.</li>
+                                <li><strong>3.</strong> Click <strong>'SEARCH'</strong> to proceed.</li>
+                            </ol>
+                            <p class="text-xs text-gray-500 mt-2">All three options share the same query page with different functions.</p>
+                        </div>
+
+                        <!-- View Member Details -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">V. View Member Details</h4>
+                            <ol class="text-sm text-gray-700 space-y-2 mb-3">
+                                <li><strong>1.</strong> Click <strong>'VIEW MEMBER DETAILS'</strong>.</li>
+                                <li><strong>2.</strong> Select the member name and click <strong>'SEARCH'</strong>.</li>
+                            </ol>
+                            <p class="text-sm text-gray-600">View account details including: Capital Contributions, Consumption Loans, Emergency Loans, and Adjustments.</p>
+                        </div>
+
+                        <!-- Account Master List -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">VI. Account Master List</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>1.</strong> Click <strong>'ACCOUNT MASTER LIST'</strong>.</li>
+                                <li><strong>2.</strong> Select the desired <strong>'OFFICE'</strong>.</li>
+                                <li><strong>3.</strong> Click <strong>'SEARCH'</strong> to view the master list.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Add/Update Co-Maker -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">VII. Add/Update Co-Maker</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>1.</strong> Click <strong>'ADD/UPDATE CO-MAKER'</strong>.</li>
+                                <li><strong>2.</strong> Select the member's name and office.</li>
+                                <li><strong>3.</strong> Click <strong>'SEARCH'</strong> to proceed.</li>
+                                <li><strong>4.</strong> Add or update the co-maker details and save.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Fixed CC & Exceed CC -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">VIII. Fixed CC Office &amp; Exceed CC Buffer</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>Fixed CC Office:</strong> Click <strong>'FIXED CC OFFICE'</strong>, select the office, and click <strong>'SEARCH'</strong> to display accounts.</li>
+                                <li><strong>Exceed CC Buffer:</strong> Click <strong>'EXCEED CC BUFFER'</strong> to display members with excess capital contribution.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Ex-Member -->
+                        <div class="mb-8 pb-8 border-b border-gray-100">
+                            <h4 class="font-semibold text-gray-900 mb-3">IX. Ex-Member Account</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>1.</strong> Click <strong>'EX-MEMBER ACCOUNT'</strong>.</li>
+                                <li><strong>2.</strong> Click <strong>'LIST EX-MEMBER ACCOUNT'</strong> to view all former members.</li>
+                            </ol>
+                        </div>
+
+                        <!-- Passbook Printing -->
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-3">X. Passbook Printing</h4>
+                            <ol class="text-sm text-gray-700 space-y-2">
+                                <li><strong>1.</strong> Click <strong>'PASSBOOK PRINTING'</strong>.</li>
+                                <li><strong>2.</strong> Type in the member's name and hit <strong>'SEARCH'</strong>.</li>
+                                <li><strong>3.</strong> Set the inclusive dates for the printing.</li>
+                                <li><strong>4.</strong> Click <strong>'PRINT'</strong> to proceed.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transaction Operations -->
+                <section id="transaction-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Transaction Operations</h3>
+
+                        <div class="space-y-8">
+                            <!-- Loan -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XI. Loan</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click the <strong>'LOAN'</strong> button in the Transactions section.</li>
+                                    <li><strong>2.</strong> Type in the member's name and hit <strong>'SEARCH'</strong>.</li>
+                                    <li><strong>3.</strong> Encode the "capacity to pay of the borrower" to assess financial capability.</li>
+                                    <li><strong>4.</strong> Click <strong>'SAVE CAPACITY'</strong>, then <strong>'PRINT SBL/CTP'</strong>.</li>
+                                    <li><strong>5.</strong> Select the loan type: Regular or Emergency loan.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Withdrawal -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XII. Withdrawal Application Form</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'WITHDRAW'</strong>.</li>
+                                    <li><strong>2.</strong> Select the member's name and click <strong>'SEARCH'</strong>.</li>
+                                    <li><strong>3.</strong> Calculate the withdrawal (Partial or Full).</li>
+                                    <li><strong>4.</strong> Select the verifier for the computation.</li>
+                                    <li><strong>5.</strong> Click <strong>'SAVE / PROCESS'</strong> to proceed and print.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Withdrawal List -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XIII. Withdrawal List</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'WITHDRAWAL LIST'</strong> to view withdrawal amounts released for a particular month and year across all departments.</p>
+                            </div>
+
+                            <!-- Verification -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XIV. Verification</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'VERIFICATION'</strong>. If the transaction is correct, click <strong>'VERIFY'</strong>; otherwise, click <strong>'CANCEL'</strong>.</p>
+                            </div>
+
+                            <!-- Edit Transaction -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XV. Edit Transaction</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'EDIT TRANSACTION'</strong>.</li>
+                                    <li><strong>2.</strong> Search for the member's name and click <strong>'SEARCH'</strong> to modify.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Voucher -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XVI. Voucher</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'VOUCHER'</strong>. Once verified, the voucher can be printed after a second verification step.</p>
+                            </div>
+
+                            <!-- Post Audit -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XVII. Post Audit</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'POST AUDIT'</strong>. Post Audit Verification is done by the accountant checking the account entries.</p>
+                            </div>
+
+                            <!-- Approval -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XVIII. Approval</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'APPROVAL'</strong>. The manager verifies and approves the loan. This is the final step to generate the voucher.</p>
+                            </div>
+
+                            <!-- Monitor Status -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XIX. Monitor Status</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'MONITOR STATUS'</strong> to track the transaction. Once complete, the cashier prints the voucher.</p>
+                            </div>
+
+                            <!-- Check List -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XX. Check List</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'CHECK LIST'</strong> to view the transaction checklist.</p>
+                            </div>
+
+                            <!-- Regular & Emergency Inquiry -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXI. Regular Inquiry &amp; Emergency Inquiry</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'REGULAR INQUIRY'</strong> or <strong>'EMERGENCY INQUIRY'</strong>.</li>
+                                    <li><strong>2.</strong> Search for the member's name and click <strong>'SEARCH'</strong>.</li>
+                                    <li><strong>3.</strong> Click <strong>'CALCULATE LOAN'</strong> to display qualification and capacity to borrow.</li>
+                                    <li><strong>4.</strong> A sample computation shows the breakdown of the available loan.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Print EIR -->
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXII. Print EIR</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'PRINT EIR'</strong>.</li>
+                                    <li><strong>2.</strong> Search for the member and provide loan details.</li>
+                                    <li><strong>3.</strong> Click <strong>'SEARCH'</strong>, then verify and click <strong>'PRINT EIR'</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <!-- Declaration Form & Consent Slips -->
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">XXIII. Declaration Form, Consent Slip &amp; Emergency Consent Slip</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>Declaration Form:</strong> Search the member name, click <strong>'SEARCH'</strong>. The declaration form appears ready for printing.</li>
+                                    <li><strong>Consent Slip:</strong> Same process &mdash; search, then print the consent slip for regular loan insurance deductions.</li>
+                                    <li><strong>Emergency Consent Slip:</strong> Same process for emergency loan insurance deductions.</li>
+                                    <li><strong>Slip Print/Edit/Delete:</strong> Manage printing, editing, or deleting various transaction slips.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accounting Operations -->
+                <section id="accounting-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Accounting Operations</h3>
+
+                        <div class="space-y-8">
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXIV. Post Remittance</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'POST REMITTANCE'</strong> in the Accounting System section.</li>
+                                    <li><strong>2.</strong> Fill in the OR number, remittance details, and amounts.</li>
+                                    <li><strong>3.</strong> Click <strong>'POST'</strong> to save the transaction to the member's ledger.</li>
+                                </ol>
+                            </div>
+
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXV. Dividend (Cash/Check)</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'DIVIDEND (CASH/CHECK)'</strong>.</li>
+                                    <li><strong>2.</strong> Use the master list for dividend computation.</li>
+                                    <li><strong>3.</strong> Print dividend checks via <strong>'PRINT DIVIDEND CHECK'</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXVI&ndash;XXVIII. Cash Receipt &amp; Disbursement</h4>
+                                <div class="text-sm text-gray-700 space-y-3">
+                                    <p><strong>Cash Receipt:</strong> Click <strong>'CASH RECEIPT'</strong>, manually encode details, then click <strong>'ADD RECEIPT'</strong>.</p>
+                                    <p><strong>Edit/Delete Receipt:</strong> Type in the OR/AR number or name, click <strong>'SEARCH'</strong> to modify.</p>
+                                    <p><strong>Cash Disbursement:</strong> Encode the disbursement details, click <strong>'ADD DISBURSEMENT'</strong>. Use <strong>'VIEW FULL/VERIFY'</strong> to verify and <strong>'EXPORT'</strong> to export.</p>
+                                    <p><strong>Edit Cash Disbursement:</strong> Type in the DIV number, click <strong>'SEARCH'</strong> to modify.</p>
+                                </div>
+                            </div>
+
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXIX. Adjustments</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'ADJUSTMENTS'</strong>.</li>
+                                    <li><strong>2.</strong> Select the Month and Year, then click <strong>'SEARCH'</strong>.</li>
+                                    <li><strong>3.</strong> Add new adjustments by encoding details and clicking <strong>'ADD ADJUSTMENT'</strong>.</li>
+                                    <li><strong>4.</strong> View adjustments in three tabs: <strong>Members Adjustment</strong>, <strong>Office Adjustment</strong>, and <strong>Accounting Entries</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXX. Edit Request</h4>
+                                <ol class="text-sm text-gray-700 space-y-2">
+                                    <li><strong>1.</strong> Click <strong>'EDIT REQUEST'</strong>.</li>
+                                    <li><strong>2.</strong> Select particulars from the dropdown, encode remarks.</li>
+                                    <li><strong>3.</strong> Click <strong>'SUBMIT REQUEST'</strong>. The accountant will approve.</li>
+                                    <li><strong>4.</strong> After approval, click <strong>'DONE'</strong>.</li>
+                                    <li><strong>5.</strong> For reporting, select dates and click <strong>'PRINT'</strong>.</li>
+                                </ol>
+                            </div>
+
+                            <div class="pb-6 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-3">XXXI. SOA Summary &amp; SOA per Office</h4>
+                                <div class="text-sm text-gray-700 space-y-3">
+                                    <p><strong>SOA Summary:</strong> Click <strong>'SOA SUMMARY'</strong>. Select Month, Year, and SOA Type, then click <strong>'SEARCH'</strong>.</p>
+                                    <p><strong>CC-SOA per Office:</strong> Select Office, Month, and Year. Click <strong>'SEARCH'</strong> to display Capital Contribution per office.</p>
+                                    <p><strong>RL/EL-SOA per Office:</strong> Same process for Regular Loan and Emergency Loan SOA per office.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-3">XXXII. Create Voucher &amp; Voucher List</h4>
+                                <div class="text-sm text-gray-700 space-y-3">
+                                    <p><strong>Create Voucher:</strong> Encode account entries manually, click <strong>'CALCULATE'</strong> to compute, then <strong>'SAVE'</strong>.</p>
+                                    <p><strong>Voucher List:</strong> Click <strong>'VOUCHER LIST'</strong> to view and print current disbursement vouchers.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reporting -->
+                <section id="reporting-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Reporting</h3>
+                        <div class="space-y-6">
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Remittance Reports</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'REMITTANCE REPORTS'</strong>. Select the OR number from the dropdown (each represents a particular month). To add a new remittance, select the month, year, and OR number, then click <strong>'ADD NEW REMITTANCE'</strong>.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Past Due Reports</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'PAST DUE REPORTS'</strong> to view the loan past-due master list showing all members with loans past their due dates.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Trial Balance</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'TRIAL BALANCE'</strong>. Select Month and Year, then click <strong>'SEARCH'</strong>. The system generates a summary of all financial transactions including cash receipts, disbursements, and journal entries with corresponding balances.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">SOA of TB Accounts</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'SOA of TB ACCOUNTS'</strong>. Select the year and click <strong>'SEARCH'</strong> to view annual trial balance account reports.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Add Account Title</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'ADD ACCOUNT TITLE'</strong>. Fill out the fields manually and click <strong>'SAVE'</strong>. To edit, modify the fields and click the update <strong>'SAVE'</strong> button.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Financial Statements</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'FINANCIAL STATEMENTS'</strong>. Select Month and Year, click <strong>'SEARCH'</strong>. Select from the Consolidated Statement of Condition and print the desired choice.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Payroll Operations -->
+                <section id="payroll-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Payroll Operations</h3>
+                        <div class="space-y-6">
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Payroll</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'PAYROLL'</strong>. Select the period and year. Click <strong>'SEARCH'</strong> to view the payroll report of KAPAMALQ staff.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Statement of Deductions</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'STATEMENT OF DEDUCTIONS'</strong>. Select the period and year from the dropdown. Click <strong>'SEARCH'</strong> to view staff deductions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Other Features -->
+                <section id="other-ops" class="content-section mb-12">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-6">Other Features</h3>
+                        <div class="space-y-6">
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Scanned Files</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'SCANNED FILES'</strong> to access the digital archive of different documents.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Renew List</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'RENEW LIST'</strong> to view members planning to renew their existing loans.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Loan Amort List</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'LOAN AMORT LIST'</strong>. Select the office and click <strong>'SEARCH'</strong> to display members who availed Regular or Emergency Loans.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">Membership List</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'MEMBERSHIP LIST'</strong> to view all registered members, starting from the most recent.</p>
+                            </div>
+                            <div class="pb-4 border-b border-gray-100">
+                                <h4 class="font-semibold text-gray-900 mb-2">KYC Summary</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'KYC SUMMARY'</strong> to view the Know Your Customer list of all KAPAMALQ members with their details.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">Update Board Members</h4>
+                                <p class="text-sm text-gray-700">Click <strong>'UPDATE BOARD MEMBERS'</strong>. Select the position, replace the name, and click <strong>'SAVE'</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section id="faq" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-sm font-bold">6</span>
+                        Frequently Asked Questions
+                    </h2>
+
+                    <div class="space-y-3">
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                What is the KAPAMALQ System?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">The KAPAMALQ System is designed to manage core functions such as member loan withdrawals, savings tracking, transaction records, archival of records and loan portfolio oversight. It streamlines administrative and financial tasks for the association.</div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                What are the system requirements?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>OS: Windows 10 (64-bit) version 1909+ or Windows 11</li>
+                                    <li>CPU: Intel Core i5 (8th gen+) or AMD Ryzen 5</li>
+                                    <li>Storage: 256GB (50GB free recommended)</li>
+                                    <li>RAM: 8GB minimum, 16GB recommended</li>
+                                    <li>Network: LAN 100 Mbps minimum (1 Gbps recommended)</li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                How do I set up the KAPAMALQ System?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">Refer to the <a href="#installation" class="text-blue-600 underline">Installation Instructions</a> section. It includes steps for configuring network settings, installing WampServer, MySQL, and Visual C++ Redistributable, and verifying the setup.</div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                What if WampServer doesn't start?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Check for port conflicts. Ensure no other application is using port 1962.</li>
+                                    <li>Verify Apache configuration and ensure Visual C++ Redistributable is installed.</li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                How do I access the system for the first time?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">After installation, open a web browser and navigate to <code class="bg-gray-100 px-1.5 py-0.5 rounded">http://localhost:1962/</code>. Log in using the credentials provided by your administrator.</div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                How do I add a new member?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">Navigate to the "Members" section and click "Add Member." Fill in the required details and save the entry.</div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                How can I process a loan application?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">Go to the "Transactions" section and select "Loan." Enter the member details, loan amount, and repayment terms, and then submit for approval.</div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                What if I forget my admin password?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">Use the MySQL console to reset the password:
+                                <div class="code-block mt-2"><pre>UPDATE users SET password=PASSWORD('new_password') WHERE username='admin';</pre></div>
+                            </div>
+                        </details>
+
+                        <details class="bg-white rounded-xl border border-gray-200 group">
+                            <summary class="px-6 py-4 cursor-pointer font-semibold text-gray-900 flex justify-between items-center">
+                                The system is running slowly. What can I do?
+                                <i class="fa-solid fa-chevron-down text-gray-400 group-open:rotate-180 transition-transform"></i>
+                            </summary>
+                            <div class="px-6 pb-4 text-sm text-gray-700">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Upgrade hardware to recommended specs (16GB RAM, 1 Gbps network).</li>
+                                    <li>Close unnecessary background applications.</li>
+                                    <li>Regularly clear system logs and backups to free storage.</li>
+                                </ol>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Troubleshooting -->
+                <section id="troubleshooting" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-sm font-bold">7</span>
+                        Troubleshooting
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- Installation Issues -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">1. Common Installation Issues</h3>
+
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">WampServer or MySQL Not Starting</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2"><strong>Cause:</strong> Port conflict, missing dependencies, or incorrect configuration.</p>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Verify no other service is using port 1962: <code class="bg-gray-100 px-1 rounded">netstat -a -n -o | find "1962"</code></li>
+                                        <li>Ensure Visual C++ Redistributable is installed.</li>
+                                        <li>Recheck Apache <code class="bg-gray-100 px-1 rounded">Listen</code> directives and MySQL credentials.</li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Unable to Access http://localhost/</span>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-2"><strong>Cause:</strong> Firewall blocking or misconfigured network settings.</p>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Allow Apache through Windows Firewall (Private and Public).</li>
+                                        <li>Verify network settings: IPv4 192.168.1.111, Subnet 255.255.255.0, Gateway 192.168.1.1</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Login Issues -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">2. Login and Account Access Issues</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Forgot Admin Credentials</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <p class="text-sm text-gray-700 mt-2">Open MySQL Console and run:</p>
+                                    <div class="code-block mt-2"><pre>UPDATE users SET password=PASSWORD('new_password') WHERE username='admin';</pre></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Regular Users Unable to Log In</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <p class="text-sm text-gray-700 mt-2">Log in as administrator. Navigate to "Members" and ensure the user account is active. Reset passwords if necessary.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System Errors -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">3. System Errors</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">PHP Errors or Blank Pages</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <p class="text-sm text-gray-700 mt-2">Enable error reporting in <code class="bg-gray-100 px-1 rounded">php.ini</code>:</p>
+                                    <div class="code-block mt-2"><pre>display_errors = On</pre></div>
+                                    <p class="text-sm text-gray-700 mt-2">Restart WampServer and reload the page.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">"Database Connection Failed" Error</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Start MySQL via WampServer.</li>
+                                        <li>Confirm credentials in the application configuration file match MySQL setup.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loan/Transaction Issues -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">4. Loan and Transaction Issues</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Loan Application Details Not Saving</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Verify user roles and permissions in the "Members" section.</li>
+                                        <li>Check the database table for corruption using MySQL Workbench.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Incorrect Totals in Loan Summaries</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Use the "Post Audit" functionality to recalculate totals.</li>
+                                        <li>Manually verify transaction records for discrepancies.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">5. Performance and Maintenance</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">System Running Slowly / Frequent Crashes</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ul class="text-sm text-gray-700 mt-2 space-y-1 list-disc list-inside">
+                                        <li>Upgrade to 16GB RAM and 1 Gbps network.</li>
+                                        <li>Close unnecessary applications.</li>
+                                        <li>Clear unnecessary logs and backups.</li>
+                                        <li>Verify database server has adequate disk space.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Unable to Start Services after Reboot</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <p class="text-sm text-gray-700 mt-2">Open <code class="bg-gray-100 px-1 rounded">services.msc</code>, locate <code class="bg-gray-100 px-1 rounded">wampapache64</code> and <code class="bg-gray-100 px-1 rounded">wampmysqld64</code>, set both to <strong>Automatic</strong> startup.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Characters & Contribution -->
+                        <div class="bg-white rounded-xl border border-gray-200 p-6">
+                            <h3 class="text-lg font-bold text-gray-900 mb-4">6. Special Characters &amp; Contribution Adjustment</h3>
+                            <div class="mb-6">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Special characters cause errors</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <p class="text-sm text-gray-700 mt-2">Avoid using special characters (e.g., @, #, ', &amp;) in input fields unless explicitly allowed. Report the specific character to the administrator.</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded">PROBLEM</span>
+                                    <span class="font-semibold text-gray-900">Salary increase retroactively alters contributions</span>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <span class="text-xs font-bold text-green-700 uppercase">Solution</span>
+                                    <ol class="text-sm text-gray-700 mt-2 space-y-1 list-decimal list-inside">
+                                        <li>Manually check and verify contributions via the payroll system.</li>
+                                        <li>Correct discrepancies in historical records manually.</li>
+                                        <li>Escalate to administrator if automated adjustments persist.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
+            <p>KAPAMALQ &mdash; Kapisanan sa Pag-Iimpok at Paghihiram ng mga Kawani ng Pamahalaang Lungsod Quezon</p>
+            <p class="mt-1">IT Documentation Portal</p>
+        </div>
+    </footer>
+
+    <script>
+        // Active sidebar link highlighting
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('#tocNav a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`#tocNav a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -80% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileToc = document.getElementById('mobileToc');
+
+        // Clone TOC for mobile
+        mobileToc.innerHTML = document.getElementById('tocNav').innerHTML;
+
+        function openMobileMenu() { mobileSidebar.classList.remove('hidden'); }
+        function closeMobile() { mobileSidebar.classList.add('hidden'); }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobile);
+        mobileOverlay.addEventListener('click', closeMobile);
+        mobileToc.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobile));
+    </script>
+
+</body>
+</html>
