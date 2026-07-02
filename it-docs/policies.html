@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Policies &amp; Procedures | KAPAMALQ IT Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .sidebar { position: sticky; top: 4rem; max-height: calc(100vh - 4rem); overflow-y: auto; }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .sidebar a.active { color: #7c3aed; background: #f5f3ff; border-left-color: #7c3aed; }
+        .sidebar a { border-left: 3px solid transparent; }
+        .content-section { scroll-margin-top: 5rem; }
+        .policy-card { background: white; border: 1px solid #e5e7eb; border-radius: 0.75rem; padding: 1.5rem; }
+        @media (max-width: 1023px) { .sidebar { display: none; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-lg font-bold text-gray-900">KAPAMALQ</span>
+                        <span class="text-sm text-gray-500 block leading-none">IT Documentation</span>
+                    </div>
+                </a>
+                <div class="flex items-center gap-4">
+                    <a href="manual.html" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition">System Manual</a>
+                    <a href="policies.html" class="text-sm font-semibold text-purple-600">IT Policies</a>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 text-gray-600 hover:text-purple-600">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile sidebar overlay -->
+    <div id="mobileSidebar" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/50" id="mobileOverlay"></div>
+        <div class="absolute left-0 top-0 bottom-0 w-80 bg-white overflow-y-auto p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-gray-900">Contents</h3>
+                <button id="closeMobileMenu" class="text-gray-500 hover:text-gray-700"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div id="mobileToc"></div>
+        </div>
+    </div>
+
+    <div class="max-w-screen-2xl mx-auto flex">
+
+        <!-- Sidebar -->
+        <aside class="sidebar w-72 flex-shrink-0 border-r border-gray-200 bg-white p-4">
+            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3 px-3">Table of Contents</h3>
+            <nav id="tocNav" class="space-y-0.5 text-sm">
+                <a href="#purpose" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition">Purpose &amp; Scope</a>
+                <a href="#it-security" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition">1. IT Security</a>
+                <a href="#backup" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">1.1 Backup</a>
+                <a href="#recovery" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">1.2 Recovery</a>
+                <a href="#access-control" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">1.3 Access Control</a>
+                <a href="#it-audit" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition">2. IT Audit</a>
+                <a href="#audit-frequency" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">2.1 Reporting Frequency</a>
+                <a href="#audit-responsibilities" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">2.2 Responsibilities</a>
+                <a href="#audit-review" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">2.3 Audit Review</a>
+                <a href="#audit-methodology" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">2.4 Methodology</a>
+                <a href="#training" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition">3. Training Programs</a>
+                <a href="#training-needs" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">3.1 Needs Assessment</a>
+                <a href="#role-based" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">3.2 Role-based Training</a>
+                <a href="#security-training" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">3.3 Security Training</a>
+                <a href="#system-training" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">3.4 System Training</a>
+                <a href="#cyber-resilience" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition">4. Cyber Resilience</a>
+                <a href="#threat-detection" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">4.1 Threat Detection</a>
+                <a href="#antivirus" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">4.2 Antivirus</a>
+                <a href="#employee-responsibility" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">4.3 Employee Responsibilities</a>
+                <a href="#best-practices" class="block px-3 py-2 rounded-md text-gray-700 hover:bg-gray-100 hover:text-purple-600 transition pl-6">4.4 Best Practices</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 min-w-0 px-6 lg:px-12 py-10">
+            <div class="max-w-4xl">
+
+                <div class="mb-10">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Information Technology System Policies</h1>
+                    <p class="text-gray-500">IT Policies and Procedures for KAPAMALQ</p>
+                </div>
+
+                <!-- Purpose & Scope -->
+                <section id="purpose" class="content-section mb-12">
+                    <div class="bg-purple-50 border border-purple-200 rounded-xl p-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-900 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-bullseye"></i> Purpose
+                                </h3>
+                                <p class="text-sm text-purple-800">Ensuring all KAPAMALQ employees are well trained and well equipped of utilizing the system. The goal is to enhance productivity and improve the performance of the organization in general.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-purple-900 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-arrows-alt"></i> Scope
+                                </h3>
+                                <p class="text-sm text-purple-800">This policy applies to all KAPAMALQ employees that interact with the organization's system.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1. IT Security -->
+                <section id="it-security" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">1</span>
+                        IT Security
+                    </h2>
+                    <p class="text-gray-600 text-sm mb-6">Outlines the organization's commitment to protecting its information assets from unauthorized access, use, disclosure, disruption, modification, or destruction. Establishes guidelines and procedures to ensure the confidentiality, integrity, and availability of information.</p>
+                </section>
+
+                <!-- 1.1 Backup -->
+                <section id="backup" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-blue-600"></i>
+                            1.1 Backup
+                        </h3>
+                        <h4 class="font-semibold text-gray-800 mb-3">1.1.1 Data Backup Guidelines</h4>
+                        <p class="text-sm text-gray-700 mb-4">Specifies the methods for creating data backups to ensure availability and reliability.</p>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h5 class="font-semibold text-blue-900 text-sm mb-2">Types of Backups</h5>
+                                <ul class="text-sm text-blue-800 space-y-2">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-hard-drive mt-0.5 text-xs"></i>
+                                        <div><strong>Full Backup</strong> &mdash; A complete copy of all data</div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-arrow-up-right-dots mt-0.5 text-xs"></i>
+                                        <div><strong>Incremental Backup</strong> &mdash; Only data changed since the last full or incremental backup</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <h5 class="font-semibold text-green-900 text-sm mb-2">Backup Storage</h5>
+                                <ul class="text-sm text-green-800 space-y-2">
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-building mt-0.5 text-xs"></i>
+                                        <div><strong>On-site Storage</strong> &mdash; Local servers or external hard drives</div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-plug-circle-xmark mt-0.5 text-xs"></i>
+                                        <div><strong>Offline Storage</strong> &mdash; Secured, disconnected storage for long-term retention</div>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="fa-solid fa-lock mt-0.5 text-xs"></i>
+                                        <div><strong>Data Encryption</strong> &mdash; Encrypting backup data to protect from unauthorized access</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1.2 Recovery -->
+                <section id="recovery" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left text-green-600"></i>
+                            1.2 Recovery
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.2.1 Data Recovery Guidelines</h4>
+                                <p class="text-sm text-gray-600 mt-1">Procedures for restoring data from backups in case of data loss or system failure.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.2.2 Documentation</h4>
+                                <p class="text-sm text-gray-600 mt-1">Detailed records of backup and recovery processes.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.2.3 Disaster Recovery Plan</h4>
+                                <p class="text-sm text-gray-600 mt-1">A comprehensive plan for recovering IT systems and operations in the event of a disaster, such as a natural disaster or cyberattack.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1.3 Security and Access Control -->
+                <section id="access-control" class="content-section mb-12">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-key text-yellow-600"></i>
+                            1.3 Security and Access Control
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.3.1 Security of Backup Data</h4>
+                                <p class="text-sm text-gray-600 mt-1">Protecting backup data from unauthorized access, corruption, or loss.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.3.2 Storage Security</h4>
+                                <p class="text-sm text-gray-600 mt-1">Securing storage devices, both on-site and off-site, to prevent physical theft and unauthorized access.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">1.3.3 Access Control</h4>
+                                <p class="text-sm text-gray-600 mt-1">Implementing strong access controls to limit access to backup data and recovery processes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. IT Audit -->
+                <section id="it-audit" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">2</span>
+                        IT Audit
+                    </h2>
+                    <p class="text-gray-600 text-sm mb-6">Outlines the organization's commitment to conducting regular IT audits to assess the effectiveness of its IT controls, identify vulnerabilities, and ensure compliance with relevant regulations and industry standards.</p>
+                </section>
+
+                <section id="audit-frequency" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">2.1 Audit Reporting Frequency</h3>
+                        <p class="text-sm text-gray-700">An external IT audit team will be hired to assess the organization's IT infrastructure, systems and security controls. An <strong>annual audit</strong> will be conducted to have a comprehensive review of the entire IT infrastructure, including hardware, software, networks, and security controls.</p>
+                    </div>
+                </section>
+
+                <section id="audit-responsibilities" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">2.2 Responsibilities</h3>
+                        <p class="text-sm text-gray-700">Ensures active participation and accountability from all stakeholders.</p>
+                    </div>
+                </section>
+
+                <section id="audit-review" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">2.3 Audit Review</h3>
+                        <p class="text-sm text-gray-700 mb-4">Outlines the procedures for reviewing and approving audit reports. Audit reports should be reviewed by appropriate management levels to ensure that findings are accurate, recommendations are feasible, and corrective actions are implemented promptly.</p>
+                        <div class="space-y-2">
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-user-tie text-blue-600 mt-0.5"></i>
+                                <div><strong>Management Review</strong> &mdash; Assess the overall impact of the audit findings</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-user-shield text-purple-600 mt-0.5"></i>
+                                <div><strong>Executive Review</strong> &mdash; Approve the audit report and prioritize recommendations</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-users-rectangle text-green-600 mt-0.5"></i>
+                                <div><strong>Board of Trustees Review</strong> &mdash; Ensure that IT risks are being effectively managed</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="audit-methodology" class="content-section mb-12">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">2.4 Audit Methodology</h3>
+                        <p class="text-sm text-gray-700 mb-4">An external IT audit team will use a risk-based approach to identify critical areas for audit. The following methodologies may be used:</p>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="flex items-start gap-3 p-3 bg-red-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-magnifying-glass-chart text-red-600 mt-0.5"></i>
+                                <div><strong>Risk Assessment</strong> &mdash; Identify and assess potential IT risks</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-blue-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-list-check text-blue-600 mt-0.5"></i>
+                                <div><strong>Control Testing</strong> &mdash; Evaluate the design and effectiveness of IT controls</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-green-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-chart-column text-green-600 mt-0.5"></i>
+                                <div><strong>Data Analysis</strong> &mdash; Analyze system and network logs to identify anomalies and security threats</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-yellow-50 rounded-lg text-sm">
+                                <i class="fa-solid fa-comments text-yellow-600 mt-0.5"></i>
+                                <div><strong>Interviews</strong> &mdash; Gather information and assess IT staff understanding of policies</div>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 bg-purple-50 rounded-lg text-sm sm:col-span-2">
+                                <i class="fa-solid fa-file-lines text-purple-600 mt-0.5"></i>
+                                <div><strong>Document Review</strong> &mdash; Review relevant documentation, policies, procedures, and system documentation</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Training Programs -->
+                <section id="training" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">3</span>
+                        Training Programs
+                    </h2>
+                    <p class="text-gray-600 text-sm mb-6">Outlines the organization's commitment to providing ongoing training and development opportunities for its employees to enhance their skills, knowledge, and performance.</p>
+                </section>
+
+                <section id="training-needs" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">3.1 Training Needs Assessment</h3>
+                        <p class="text-sm text-gray-700">A systematic process to identify the specific training requirements of employees to bridge skill gaps, improve performance, and enhance overall organizational effectiveness. This involves analyzing job roles, identifying skill deficiencies, and assessing the impact of technological advancements on the workforce.</p>
+                    </div>
+                </section>
+
+                <section id="role-based" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">3.2 Role-based Training</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-blue-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-blue-900 text-sm mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                    Basic IT Training (General Staff)
+                                </h4>
+                                <ul class="text-sm text-blue-800 space-y-1.5 list-disc list-inside">
+                                    <li>Basic computer operations</li>
+                                    <li>Email usage</li>
+                                    <li>Internet browsing</li>
+                                    <li>Common office software suites (e.g., Microsoft Office Suite)</li>
+                                    <li>Cybersecurity awareness</li>
+                                </ul>
+                            </div>
+                            <div class="bg-purple-50 rounded-lg p-4">
+                                <h4 class="font-semibold text-purple-900 text-sm mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-code"></i>
+                                    Advanced IT Training (Technical Roles)
+                                </h4>
+                                <ul class="text-sm text-purple-800 space-y-1.5 list-disc list-inside">
+                                    <li>Network administration</li>
+                                    <li>Database management</li>
+                                    <li>System administration</li>
+                                    <li>Cybersecurity</li>
+                                    <li>Programming and development</li>
+                                    <li>Specific software applications and tools</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="security-training" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">3.3 Security and Data Protection Training</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3 p-4 bg-red-50 rounded-lg border border-red-100">
+                                <i class="fa-solid fa-shield-virus text-red-600 mt-0.5"></i>
+                                <div class="text-sm">
+                                    <strong class="text-red-900">Security Awareness</strong>
+                                    <p class="text-red-800 mt-1">Employees must undergo cybersecurity training in order for them to be well-equipped in terms of IT security.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                <i class="fa-solid fa-user-lock text-blue-600 mt-0.5"></i>
+                                <div class="text-sm">
+                                    <strong class="text-blue-900">Data Privacy and Compliance</strong>
+                                    <p class="text-blue-800 mt-1">Employees must undergo security awareness training such as data privacy laws and regulations.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 bg-green-50 rounded-lg border border-green-100">
+                                <i class="fa-solid fa-clipboard-check text-green-600 mt-0.5"></i>
+                                <div class="text-sm">
+                                    <strong class="text-green-900">Security Practices</strong>
+                                    <p class="text-green-800 mt-1">Employees must undergo mandatory security training to understand their responsibilities in maintaining the confidentiality, integrity, and availability of organizational data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="system-training" class="content-section mb-12">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-3">3.4 System Implementation Training</h3>
+                        <ul class="text-sm text-gray-700 space-y-2 list-disc list-inside">
+                            <li>Familiarization of the implemented system</li>
+                            <li>Basic troubleshooting and FAQs regarding the implemented system</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 4. Cyber Resilience -->
+                <section id="cyber-resilience" class="content-section mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-sm font-bold">4</span>
+                        Cyber Resilience
+                    </h2>
+                    <p class="text-gray-600 text-sm mb-6">Outlines the organization's commitment to building and maintaining a robust cybersecurity posture to protect its critical assets and operations from cyber threats. It aims to minimize the impact of cyberattacks, ensure business continuity, and maintain the organization's reputation.</p>
+                </section>
+
+                <section id="threat-detection" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-radar text-red-600"></i>
+                            4.1 Threat Detection and Response
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.1.1 Threat Monitoring and Documentation</h4>
+                                <p class="text-sm text-gray-600 mt-1">Outlines procedures for monitoring systems and networks for signs of malicious activity, such as unauthorized access attempts, malware infections, or data breaches. It also requires the documentation of security incidents, including details about the incident, the response taken, and lessons learned.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.1.2 Incident Response Plan</h4>
+                                <p class="text-sm text-gray-600 mt-1">Establishes a comprehensive plan for responding to security incidents. It includes steps for <strong>containment</strong>, <strong>eradication</strong>, <strong>recovery</strong>, and <strong>post-incident analysis</strong>. The plan outlines roles and responsibilities for incident response team members.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="antivirus" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-virus-slash text-green-600"></i>
+                            4.2 Antivirus Acquisition and Use
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.2.1 Licensed Software</h4>
+                                <p class="text-sm text-gray-600 mt-1">The antivirus software must be purchased through authorized and licensed vendors only. Antivirus software must be properly licensed to avoid legal issues, security vulnerabilities, and operational risks. <strong>Unlicensed or pirated antivirus software is strictly prohibited.</strong></p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.2.2 Real-time Protection and Updates</h4>
+                                <p class="text-sm text-gray-600 mt-1">The antivirus software must be configured to provide real-time protection, including automatic scanning of files, documents, emails, and external devices. It must also be configured to automatically receive timely updates to ensure the software is up-to-date with the latest virus definitions and security patches.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.2.3 Firewall Integration</h4>
+                                <p class="text-sm text-gray-600 mt-1">In addition to the antivirus software, a firewall must also be implemented to prevent access and block malicious traffic within the network.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="employee-responsibility" class="content-section mb-8">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-user-check text-blue-600"></i>
+                            4.3 Employees' Responsibilities
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                <h4 class="font-semibold text-blue-900 text-sm mb-2">4.3.1 Device Protection</h4>
+                                <p class="text-xs text-blue-800">Guidelines for safeguarding company-issued devices including strong passwords, regular security updates, and avoiding risky activities like downloading from untrusted sources.</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-lg border border-green-100">
+                                <h4 class="font-semibold text-green-900 text-sm mb-2">4.3.2 Cyber Hygiene Practice</h4>
+                                <p class="text-xs text-green-800">Good online behavior including avoiding phishing attacks, recognizing malicious emails, and being cautious when clicking on links or downloading attachments.</p>
+                            </div>
+                            <div class="p-4 bg-red-50 rounded-lg border border-red-100">
+                                <h4 class="font-semibold text-red-900 text-sm mb-2">4.3.3 Immediate Reporting</h4>
+                                <p class="text-xs text-red-800">Employees must promptly report any suspicious activities or security incidents, such as unauthorized access attempts, malware infections, or data breaches.</p>
+                            </div>
+                            <div class="p-4 bg-yellow-50 rounded-lg border border-yellow-100">
+                                <h4 class="font-semibold text-yellow-900 text-sm mb-2">4.3.4 Unauthorized Software</h4>
+                                <p class="text-xs text-yellow-800">The use of unauthorized or unlicensed software on company devices is prohibited. Installation of personal software requires proper approval.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="best-practices" class="content-section mb-12">
+                    <div class="policy-card">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            4.4 Best Practices
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.4.1 System Update, Monitoring and Patching</h4>
+                                <p class="text-sm text-gray-600 mt-1">Mandates the timely installation of security patches and updates for all systems, including operating systems, applications, and network devices. It may also require regular system monitoring and vulnerability scanning.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.4.2 Data Backup</h4>
+                                <p class="text-sm text-gray-600 mt-1">Establishes procedures for regular data backup to protect critical information from loss or damage. It may specify backup frequency, retention periods, and recovery procedures.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.4.3 Security Awareness Training</h4>
+                                <p class="text-sm text-gray-600 mt-1">Requires employees to undergo regular security awareness training to educate them about cybersecurity threats and best practices. Training topics may include phishing attacks, social engineering, and password security.</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h4 class="font-semibold text-gray-800 text-sm">4.4.4 Risk Mitigation</h4>
+                                <p class="text-sm text-gray-600 mt-1">Outlines the organization's approach to identifying, assessing, and mitigating security risks. It may involve risk assessment methodologies, risk treatment strategies, and incident response plans.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <footer class="bg-white border-t border-gray-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-500">
+            <p>KAPAMALQ &mdash; Kapisanan sa Pag-Iimpok at Paghihiram ng mga Kawani ng Pamahalaang Lungsod Quezon</p>
+            <p class="mt-1">IT Documentation Portal</p>
+        </div>
+    </footer>
+
+    <script>
+        // Active sidebar link highlighting
+        const sections = document.querySelectorAll('.content-section');
+        const navLinks = document.querySelectorAll('#tocNav a');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`#tocNav a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -80% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+
+        // Mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileToc = document.getElementById('mobileToc');
+
+        mobileToc.innerHTML = document.getElementById('tocNav').innerHTML;
+
+        function openMobileMenu() { mobileSidebar.classList.remove('hidden'); }
+        function closeMobile() { mobileSidebar.classList.add('hidden'); }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobile);
+        mobileOverlay.addEventListener('click', closeMobile);
+        mobileToc.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMobile));
+    </script>
+
+</body>
+</html>
