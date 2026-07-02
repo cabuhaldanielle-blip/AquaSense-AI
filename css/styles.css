@@ -1,0 +1,85 @@
+/* ===== Base Styles ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* ===== Hero Section ===== */
+.hero-gradient {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                url('https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ===== Reusable Component Classes ===== */
+
+/* Standard section container (replaces repeated max-w-7xl mx-auto px-4 sm:px-6 lg:px-8) */
+.section-container {
+    max-width: 80rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+@media (min-width: 640px) {
+    .section-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+@media (min-width: 1024px) {
+    .section-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Form input styling (replaces repeated input/select/textarea classes) */
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    transition: all 0.15s ease;
+}
+.form-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.5);
+}
+
+/* Feature card icon circle (replaces repeated icon container pattern) */
+.feature-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.5rem;
+}
+
+/* Feature card wrapper */
+.feature-card {
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    transition: box-shadow 0.15s ease;
+}
+.feature-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+}
+
+/* Form success message */
+.form-success-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #dcfce7;
+    color: #15803d;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+}
